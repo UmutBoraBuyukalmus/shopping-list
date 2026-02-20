@@ -1,0 +1,56 @@
+/* Renk tanımlamaları */
+:root {
+  --navy-primary: #02367e;
+  --navy-secondary: #071661;
+  --red-primary: #dc0000;
+  --red-secondary: #ff3838;
+  --green-primary: #08cb00;
+  --green-secondary: #069e01;
+  --gray: #f0f0f0;
+}
+
+/* Bu ayar tüm elementlerin kutu modelini border-box yapar, böylece padding ve border genişlik ve yükseklik hesaplamalarına dahil edilir. */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Rubik", sans-serif !important;
+}
+
+.add {
+  background-color: var(--navy-primary) !important;
+  color: white !important;
+}
+
+.add:hover {
+  background-color: var(--navy-secondary) !important;
+}
+
+.shopping-list li {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background-color: var(--gray);
+}
+
+.shopping-list li .item-name {
+  flex: 1;
+  padding: 5px 10px;
+}
+
+.shopping-list li .delete-icon {
+  transform: scale(0);
+  transition: transform 200ms;
+  font-size: 20px !important;
+}
+
+.shopping-list li:hover .delete-icon {
+  transform: scale(1);
+  cursor: pointer;
+}
+
+.shopping-list li[item-completed] .item-name {
+  text-decoration: line-through;
+  color: var(--green-secondary);
+}
